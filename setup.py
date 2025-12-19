@@ -1,13 +1,13 @@
 """
 Setup.py file for CultureKit package.
 This is provided for compatibility with traditional pip installations,
-but poetry is the recommended installation method.
+but uv is the recommended installation method.
 """
 
 from setuptools import setup
 
 # This setup.py is only for compatibility
-# Please use poetry to manage dependencies and packaging
+# Please use uv to manage dependencies and packaging
 setup(
     name="culturekit",
     description="A toolkit for evaluating the culture of MLX large language models (LLMs) on the CD Eval benchmark.",
