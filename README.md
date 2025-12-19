@@ -2,7 +2,7 @@
 
 <p align="center">
     <img src="https://img.shields.io/badge/python-3.11+-black.svg" alt="Python 3.11+"/>
-    <img src="https://img.shields.io/badge/packaging-poetry-black.svg" alt="Poetry"/>
+    <img src="https://img.shields.io/badge/packaging-uv-black.svg" alt="uv"/>
     <img src="https://img.shields.io/badge/License-MIT-black.svg" alt="License: MIT"/>
     <img src="https://img.shields.io/badge/status-alpha-black.svg" alt="Status: Alpha"/>
     <a href="https://pypi.org/project/culturekit/"><img src="https://img.shields.io/pypi/v/culturekit.svg" alt="PyPI Version"/></a>
@@ -33,15 +33,18 @@ pip install culturekit
 
 Note: MLX dependencies are primarily designed for macOS/Apple Silicon. On other platforms, MLX functionality will be disabled, but Azure-based models will still work.
 
-### Using Poetry
+### Using uv
 
 ```bash
 # Clone the repository
 git clone https://github.com/decisions-lab/culturekit.git
 cd culturekit
 
-# Install with poetry
-poetry install
+# Install with uv
+uv sync
+
+# Or install with dev dependencies
+uv sync --extra dev
 ```
 
 ### Using pip from source
@@ -63,21 +66,23 @@ CultureKit comes with a CLI for easy model evaluation:
 
 ```bash
 # Run evaluation on an MLX model (macOS only)
-python -m culturekit eval --model "mlx-community/Qwen1.5-0.5B-MLX" --model_type mlx
+uv run python -m culturekit eval --model "mlx-community/Qwen1.5-0.5B-MLX" --model_type mlx
 
 # Run evaluation on an Azure OpenAI model
-python -m culturekit eval --model "gpt-4o-mini" --model_type azure_openai --azure_deployment "deployment-name"
+uv run python -m culturekit eval --model "gpt-4o-mini" --model_type azure_openai --azure_deployment "deployment-name"
 
 # Run evaluation on an Azure Foundry model
-python -m culturekit eval --model "foundry-model" --model_type azure_foundry
+uv run python -m culturekit eval --model "foundry-model" --model_type azure_foundry
 ```
 
 ### Scoring Results
 
 ```bash
 # Generate scoring
-python -m culturekit score --responses_path "results.jsonl" --output_path "scores.json"
+uv run python -m culturekit score --responses_path "results.jsonl" --output_path "scores.json"
 ```
+
+> **Note**: If you've activated the virtual environment (`source .venv/bin/activate`), you can use `python` directly instead of `uv run python`.
 
 ## Environment Setup
 
@@ -114,7 +119,7 @@ The toolkit uses the CD Eval benchmark for evaluating cultural dimensions in LLM
 ### Prerequisites
 
 - Python 3.11+
-- Poetry
+- [uv](https://github.com/astral-sh/uv) (install with `curl -LsSf https://astral.sh/uv/install.sh | sh`)
 
 ### Setup Development Environment
 
@@ -123,8 +128,86 @@ The toolkit uses the CD Eval benchmark for evaluating cultural dimensions in LLM
 git clone https://github.com/decisions-lab/culturekit.git
 cd culturekit
 
-# Install dependencies
-poetry install
+# Install dependencies (including dev dependencies)
+uv sync --extra dev
+```
+
+### Using uv
+
+Here are the essential uv commands for working with this repository:
+
+#### Installing Dependencies
+
+```bash
+# Install all dependencies (including dev dependencies)
+uv sync --extra dev
+
+# Install only production dependencies
+uv sync
+
+# Update all dependencies to latest compatible versions
+uv sync --upgrade --extra dev
+```
+
+#### Running Commands
+
+```bash
+# Run Python scripts in the virtual environment
+uv run python -m culturekit eval --model "model-name" --model_type mlx
+
+# Run CLI commands
+uv run culturekit --help
+
+# Run tests
+uv run pytest
+
+# Run linting/formatting
+uv run black .
+uv run isort .
+uv run flake8 .
+uv run mypy .
+```
+
+#### Managing Dependencies
+
+```bash
+# Add a new dependency
+uv add package-name
+
+# Add a dev dependency
+uv add --dev package-name
+
+# Add a dependency with version constraint
+uv add "package-name>=1.0.0"
+
+# Remove a dependency
+uv remove package-name
+
+# Update a specific package
+uv sync --upgrade-package package-name
+```
+
+#### Building and Publishing
+
+```bash
+# Build the package
+uv build
+
+# Publish to PyPI (requires authentication)
+uv publish
+```
+
+#### Other Useful Commands
+
+```bash
+# Show installed packages
+uv pip list
+
+# Show dependency tree
+uv tree
+
+# Activate the virtual environment (if needed)
+source .venv/bin/activate  # On macOS/Linux
 ```
 
 ## Contributing

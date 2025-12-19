@@ -7,11 +7,11 @@ This guide explains how to set up your environment for using CultureKit with dif
 ## Prerequisites
 
 - Python 3.11 or higher
-- Poetry (for dependency management)
+- [uv](https://github.com/astral-sh/uv) (for dependency management)
 
 ## Installation
 
-### Using Poetry (Recommended)
+### Using uv (Recommended)
 
 ```bash
 # Clone the repository
@@ -19,7 +19,10 @@ git clone https://github.com/decisions-lab/culturekit.git
 cd culturekit
 
 # Install dependencies
-poetry install
+uv sync
+
+# Or install with dev dependencies
+uv sync --extra dev
 ```
 
 ### Using pip

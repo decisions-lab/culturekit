@@ -1,23 +1,8 @@
 import os
 import json
 import typer
-from tqdm import tqdm
 from enum import Enum
 from typing import Optional
-
-from culturekit.models import (
-    load_mlx_model,
-    load_azure_openai_model,
-    load_azure_foundry_model,
-)
-from culturekit.evaluation import (
-    model_responses,
-    parallel_azure_openai_responses,
-    parallel_azure_foundry_responses,
-)
-from culturekit.dataset import load_cdeval_dataset
-from culturekit.prompt_templates import prompt_templates
-from culturekit.scoring import score_model
 
 app = typer.Typer()
 
@@ -48,6 +33,21 @@ def eval(
         azure_endpoint (str, optional): Endpoint for Azure API.
         azure_deployment (str, optional): Deployment name for Azure OpenAI models.
     """
+    # Lazy imports to avoid loading heavy dependencies when just showing help
+    from tqdm import tqdm
+    from culturekit.models import (
+        load_mlx_model,
+        load_azure_openai_model,
+        load_azure_foundry_model,
+    )
+    from culturekit.evaluation import (
+        model_responses,
+        parallel_azure_openai_responses,
+        parallel_azure_foundry_responses,
+    )
+    from culturekit.dataset import load_cdeval_dataset
+    from culturekit.prompt_templates import prompt_templates
+
     print(f"[INFO] Running evaluation with model type: {model_type}")
     output_file = f"../{model.split('/')[-1]}_{eval}_{model_type}.jsonl"
     responses_list = []
@@ -148,6 +148,9 @@ def score(
         responses_path: Path to JSON file containing model responses
         output_path: Path to save scoring results in JSON format
     """
+    # Lazy import to avoid loading heavy dependencies when just showing help
+    from culturekit.scoring import score_model
+
     score_model(responses_path, output_path)
 
 

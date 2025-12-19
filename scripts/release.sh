@@ -22,7 +22,7 @@ echo "Preparing release v$VERSION..."
 
 # Update version in pyproject.toml
 echo "Updating version in pyproject.toml..."
-poetry version $VERSION
+sed -i '' "s/^version = \".*\"/version = \"$VERSION\"/" pyproject.toml
 
 # Update version in __init__.py
 echo "Updating version in __init__.py..."
@@ -30,11 +30,11 @@ sed -i '' "s/__version__ = \".*\"/__version__ = \"$VERSION\"/" src/culturekit/__
 
 # Build the package
 echo "Building package..."
-poetry build
+uv build
 
 # Run tests
 echo "Running tests..."
-pytest
+uv run pytest
 
 # Commit changes
 echo "Committing changes..."
@@ -54,4 +54,4 @@ echo "3. Create GitHub release: https://github.com/decisions-lab/culturekit/rele
 echo "   (This will trigger the PyPI publish workflow)"
 echo 
 echo "Alternatively, publish manually:"
-echo "4. Upload to PyPI:      poetry publish" 
+echo "4. Upload to PyPI:      uv publish" 
